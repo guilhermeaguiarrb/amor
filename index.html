@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo Neurociência — Guia de Estudos</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161e;
+    --bg3: #1a1e2a;
+    --border: #252a38;
+    --text: #e8eaf0;
+    --muted: #7a8099;
+    --accent1: #5b8cff; /* azul neuronal */
+    --accent2: #ff6b6b; /* vermelho amígdala */
+    --accent3: #43e97b; /* verde plasticidade */
+    --accent4: #f7c84a; /* amarelo atenção */
+    --accent5: #c77dff; /* roxo SNA */
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    padding: 80px 60px 60px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(91,140,255,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-tag {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent1);
+    background: rgba(91,140,255,0.1);
+    border: 1px solid rgba(91,140,255,0.3);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 700px;
+  }
+
+  header h1 span { color: var(--accent1); }
+
+  header p.subtitle {
+    margin-top: 16px;
+    color: var(--muted);
+    max-width: 540px;
+    font-size: 15px;
+  }
+
+  .path-line {
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .path-step {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .path-arrow {
+    color: var(--muted);
+    padding: 0 8px;
+    font-size: 16px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-block {
+    margin-bottom: 64px;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .section-title h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-title .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent1);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .card.blue::before  { background: var(--accent1); }
+  .card.red::before   { background: var(--accent2); }
+  .card.green::before { background: var(--accent3); }
+  .card.yellow::before{ background: var(--accent4); }
+  .card.purple::before{ background: var(--accent5); }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .card p, .card li {
+    color: #b0b5c8;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .card ul { padding-left: 16px; }
+  .card li { margin-bottom: 4px; }
+
+  .card .highlight {
+    display: inline-block;
+    background: rgba(91,140,255,0.12);
+    color: var(--accent1);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 10px;
+  }
+
+  .card.red .highlight   { background: rgba(255,107,107,0.12); color: var(--accent2); }
+  .card.green .highlight { background: rgba(67,233,123,0.12);  color: var(--accent3); }
+  .card.yellow .highlight{ background: rgba(247,200,74,0.12);  color: var(--accent4); }
+  .card.purple .highlight{ background: rgba(199,125,255,0.12); color: var(--accent5); }
+
+  /* ── BRAIN SVG DIAGRAM ── */
+  .diagram-wrap {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 32px;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .diagram-wrap svg {
+    flex-shrink: 0;
+  }
+
+  .diagram-legend {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .legend-item strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .legend-item p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg2);
+  }
+
+  thead th {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 14px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody td {
+    padding: 14px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    color: #c0c5d8;
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  tbody tr:hover td { background: var(--bg3); }
+
+  td strong { color: var(--text); font-weight: 500; }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: rgba(91,140,255,0.08);
+    border-left: 3px solid var(--accent1);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #c0c8e8;
+  }
+
+  .callout.red    { background: rgba(255,107,107,0.08); border-color: var(--accent2); }
+  .callout.green  { background: rgba(67,233,123,0.08);  border-color: var(--accent3); }
+  .callout.yellow { background: rgba(247,200,74,0.08);  border-color: var(--accent4); }
+  .callout.purple { background: rgba(199,125,255,0.08); border-color: var(--accent5); }
+
+  .callout strong { color: var(--text); }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 20px 0;
+  }
+
+  .flow-step {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .flow-arrow {
+    color: var(--muted);
+    padding: 0 10px;
+    font-size: 18px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 56px 0;
+  }
+
+  /* ── BIG QUOTE ── */
+  .big-quote {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 700;
+    color: var(--accent1);
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 48px 0;
+    line-height: 1.4;
+  }
+
+  /* BRODMANN SVG diagram labels */
+  .brod-wrap {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-tag">Guia de Estudos · Neurociência</div>
+  <h1>O Cérebro que<br><span>você precisa entender</span></h1>
+  <p class="subtitle">Resumo direto, visual e eficiente dos conteúdos da prova — do básico ao complexo, em ordem lógica de aprendizado.</p>
+  <div class="path-line">
+    <div class="path-step">🦴 Estrutura</div>
+    <div class="path-arrow">→</div>
+    <div class="path-step">🗺️ Áreas</div>
+    <div class="path-arrow">→</div>
+    <div class="path-step">🩸 Vasos</div>
+    <div class="path-arrow">→</div>
+    <div class="path-step">🎯 Atenção</div>
+    <div class="path-arrow">→</div>
+    <div class="path-step">💾 Memória</div>
+    <div class="path-arrow">→</div>
+    <div class="path-step">❤️ Emoções</div>
+    <div class="path-arrow">→</div>
+    <div class="path-step">⚡ SNA</div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════════════
+     BLOCO 3 — ESTRUTURA DO CÉREBRO
+════════════════════════════════════════════ -->
+
+<div class="section-block">
+  <div class="section-title">
+    <span class="section-num">3.2 · 3.3 · 3.4 · 3.5</span>
+    <div class="dot" style="background:var(--accent1)"></div>
+    <h2>Estrutura, Áreas e Vascularização</h2>
+  </div>
+
+  <!-- BRAIN DIAGRAM SVG -->
+  <div class="diagram-wrap">
+    <svg width="300" height="240" viewBox="0 0 300 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cérebro simplificado lateral -->
+      <!-- Contorno geral -->
+      <ellipse cx="150" cy="110" rx="120" ry="95" fill="#1a1e2a" stroke="#252a38" stroke-width="1.5"/>
+      <!-- Lobo frontal -->
+      <path d="M 50 110 Q 60 50 130 45 Q 100 80 90 110 Z" fill="rgba(91,140,255,0.25)" stroke="rgba(91,140,255,0.6)" stroke-width="1.5"/>
+      <!-- Lobo parietal -->
+      <path d="M 90 45 Q 160 30 200 60 Q 180 80 150 90 Q 120 80 90 110 Q 90 70 90 45 Z" fill="rgba(247,200,74,0.2)" stroke="rgba(247,200,74,0.5)" stroke-width="1.5"/>
+      <!-- Lobo occipital -->
+      <path d="M 200 60 Q 255 90 260 140 Q 230 150 210 130 Q 200 100 200 60 Z" fill="rgba(67,233,123,0.2)" stroke="rgba(67,233,123,0.5)" stroke-width="1.5"/>
+      <!-- Lobo temporal -->
+      <path d="M 50 110 Q 90 110 150 90 Q 150 150 120 180 Q 80 170 50 140 Z" fill="rgba(199,125,255,0.2)" stroke="rgba(199,125,255,0.5)" stroke-width="1.5"/>
+      <!-- Cerebelo -->
+      <ellipse cx="225" cy="175" rx="45" ry="35" fill="rgba(255,107,107,0.2)" stroke="rgba(255,107,107,0.5)" stroke-width="1.5"/>
+      <!-- Tronco -->
+      <rect x="150" y="170" width="30" height="50" rx="8" fill="rgba(255,107,107,0.15)" stroke="rgba(255,107,107,0.4)" stroke-width="1.5"/>
+      <!-- Labels -->
+      <text x="70" y="95" fill="#5b8cff" font-size="10" font-family="Syne" font-weight="700">FRONTAL</text>
+      <text x="135" y="60" fill="#f7c84a" font-size="10" font-family="Syne" font-weight="700">PARIETAL</text>
+      <text x="215" y="95" fill="#43e97b" font-size="10" font-family="Syne" font-weight="700">OCCIPITAL</text>
+      <text x="60" y="155" fill="#c77dff" font-size="10" font-family="Syne" font-weight="700">TEMPORAL</text>
+      <text x="200" y="178" fill="#ff6b6b" font-size="9" font-family="Syne" font-weight="700">CEREBELO</text>
+      <text x="152" y="200" fill="#ff6b6b" font-size="9" font-family="Syne" font-weight="700">TRONCO</text>
+      <!-- Sulco central -->
+      <path d="M 130 45 Q 145 75 148 115" stroke="#e8eaf0" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+      <text x="118" y="42" fill="#7a8099" font-size="9">Sulco central</text>
+    </svg>
+
+    <div class="diagram-legend">
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent1)"></div>
+        <div>
+          <strong>Lobo Frontal</strong>
+          <p>Movimento voluntário, planejamento, linguagem (Broca), personalidade e tomada de decisão.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent4)"></div>
+        <div>
+          <strong>Lobo Parietal</strong>
+          <p>Processamento somatossensorial (toque, dor, temperatura) e integração espacial.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent3)"></div>
+        <div>
+          <strong>Lobo Occipital</strong>
+          <p>Processamento visual primário e secundário. Lesão aqui = problemas de visão.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent5)"></div>
+        <div>
+          <strong>Lobo Temporal</strong>
+          <p>Audição, memória (hipocampo) e linguagem (Wernicke). Reconhecimento de faces.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent2)"></div>
+        <div>
+          <strong>Cerebelo + Tronco</strong>
+          <p>Equilíbrio, coordenação e funções vitais automáticas (respiração, batimento).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OSSOS DO CRÂNIO -->
+  <div class="cards">
+    <div class="card blue">
+      <span class="card-icon">🦴</span>
+      <h3>3.2 · Ossos do Crânio</h3>
+      <ul>
+        <li><strong>Frontal</strong> — testa/fronte</li>
+        <li><strong>Parietais (2)</strong> — topo e laterais</li>
+        <li><strong>Temporal (2)</strong> — acima das orelhas</li>
+        <li><strong>Occipital</strong> — nuca/parte de baixo</li>
+        <li><strong>Esfenoide + Etmoide</strong> — base interna</li>
+      </ul>
+      <span class="highlight">Uniões = suturas cranianas</span>
+    </div>
+
+    <div class="card yellow">
+      <span class="card-icon">🗺️</span>
+      <h3>3.3 · Áreas de Brodmann</h3>
+      <ul>
+        <li><strong>Área 4</strong> — córtex motor primário</li>
+        <li><strong>Área 17</strong> — córtex visual primário</li>
+        <li><strong>Áreas 41/42</strong> — córtex auditivo</li>
+        <li><strong>Áreas 44/45</strong> — área de Broca (fala)</li>
+        <li><strong>Área 22</strong> — área de Wernicke (compreensão)</li>
+      </ul>
+      <span class="highlight">Lesão na área = perde a função</span>
+    </div>
+
+    <div class="card green">
+      <span class="card-icon">🔁</span>
+      <h3>3.4 · Córtices Primário, Secundário e Terciário</h3>
+      <ul>
+        <li><strong>Primário</strong> — recebe o sinal bruto (ouve o som)</li>
+        <li><strong>Secundário</strong> — processa e reconhece (identifica voz)</li>
+        <li><strong>Terciário</strong> — integra e dá significado (entende o que foi dito)</li>
+      </ul>
+      <span class="highlight">Vale para visão, audição e tato</span>
+    </div>
+
+    <div class="card red">
+      <span class="card-icon">🩸</span>
+      <h3>3.5 · Vascularização</h3>
+      <ul>
+        <li><strong>Carótidas internas</strong> — parte anterior do cérebro</li>
+        <li><strong>Vertebrais → basilar</strong> — parte posterior + tronco</li>
+        <li><strong>Polígono de Willis</strong> — anel arterial de segurança na base</li>
+      </ul>
+      <span class="highlight">AVC = interrupção desse fluxo</span>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:20px">
+    <strong>💡 Lógica geral do 3.4:</strong> Quanto mais "alto" o nível cortical, mais abstrato e integrado é o processamento. Lesão no primário = perde a sensação. Lesão no terciário = perde o significado, mas ainda sente.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     BLOCO 4 — ATENÇÃO, MEMÓRIA E APRENDIZAGEM
+════════════════════════════════════════════ -->
+
+<div class="section-block">
+  <div class="section-title">
+    <span class="section-num">4.1 · 4.2 · 4.3</span>
+    <div class="dot" style="background:var(--accent4)"></div>
+    <h2>Atenção, Memória e Aprendizagem</h2>
+  </div>
+
+  <div class="big-quote">
+    "Sem atenção, não há memória.<br>Sem emoção, não há aprendizado."
+  </div>
+
+  <!-- ATENÇÃO -->
+  <div class="cards" style="margin-bottom:24px">
+    <div class="card yellow">
+      <span class="card-icon">🎯</span>
+      <h3>4.1 · Atenção — a porta de entrada</h3>
+      <p>O cérebro recebe milhões de informações por segundo e filtra quase tudo. Atenção é esse filtro.</p>
+      <br>
+      <ul>
+        <li><strong>Seletiva</strong> — foca em um estímulo</li>
+        <li><strong>Sustentada</strong> — mantém o foco no tempo</li>
+        <li><strong>Dividida</strong> — divide entre duas tarefas</li>
+      </ul>
+      <span class="highlight">Estruturas: córtex pré-frontal + formação reticular</span>
+    </div>
+
+    <div class="card blue">
+      <span class="card-icon">💾</span>
+      <h3>4.2 · Memória e Neuroplasticidade</h3>
+      <ul>
+        <li><strong>Trabalho (curto prazo)</strong> — córtex pré-frontal</li>
+        <li><strong>Declarativa (fatos/episódios)</strong> — hipocampo</li>
+        <li><strong>Procedural (habilidades)</strong> — cerebelo + gânglios da base</li>
+      </ul>
+      <br>
+      <p><strong>Neuroplasticidade</strong> = o cérebro se reorganiza e cria novas conexões. Base: <em>LTP — sinapses que disparam juntas ficam mais fortes.</em></p>
+      <span class="highlight">Hipocampo = estrutura-chave da memória</span>
+    </div>
+
+    <div class="card green">
+      <span class="card-icon">📚</span>
+      <h3>4.3 · Os 3 Pilares do Aprendizado</h3>
+      <div class="flow" style="flex-direction:column; align-items:flex-start; gap:10px; margin:12px 0">
+        <div class="flow-step" style="width:100%">🎯 Atenção — porta de entrada</div>
+        <div class="flow-arrow" style="padding:0 0 0 20px">↓</div>
+        <div class="flow-step" style="width:100%">❤️ Emoção — a amígdala marca o que importa</div>
+        <div class="flow-arrow" style="padding:0 0 0 20px">↓</div>
+        <div class="flow-step" style="width:100%">🔄 Repetição — hipocampo consolida durante o sono</div>
+      </div>
+      <span class="highlight">Emoção = cola da memória</span>
+    </div>
+  </div>
+
+  <!-- TABELA MEMÓRIA -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo de Memória</th>
+          <th>O que armazena</th>
+          <th>Estrutura principal</th>
+          <th>Exemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>De trabalho</strong></td>
+          <td>Informação temporária ativa</td>
+          <td>Córtex pré-frontal</td>
+          <td>Guardar um número de telefone por 10 segundos</td>
+        </tr>
+        <tr>
+          <td><strong>Declarativa — episódica</strong></td>
+          <td>Eventos e experiências pessoais</td>
+          <td>Hipocampo</td>
+          <td>Lembrar do seu aniversário de 15 anos</td>
+        </tr>
+        <tr>
+          <td><strong>Declarativa — semântica</strong></td>
+          <td>Fatos e conhecimento geral</td>
+          <td>Hipocampo + córtex</td>
+          <td>Saber que Paris é a capital da França</td>
+        </tr>
+        <tr>
+          <td><strong>Procedural</strong></td>
+          <td>Habilidades motoras automatizadas</td>
+          <td>Cerebelo + gânglios da base</td>
+          <td>Andar de bicicleta, digitar</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     BLOCO 6 — EMOÇÕES E MOTIVAÇÕES
+════════════════════════════════════════════ -->
+
+<div class="section-block">
+  <div class="section-title">
+    <span class="section-num">6.1 · 6.2 · 6.3</span>
+    <div class="dot" style="background:var(--accent2)"></div>
+    <h2>Neurobiologia das Emoções e Motivações</h2>
+  </div>
+
+  <!-- SISTEMA LÍMBICO SVG -->
+  <div class="diagram-wrap">
+    <svg width="280" height="200" viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Fundo cérebro corte sagital -->
+      <ellipse cx="140" cy="100" rx="110" ry="85" fill="#1a1e2a" stroke="#252a38" stroke-width="1.5"/>
+      <!-- Corpo caloso -->
+      <path d="M 70 70 Q 140 50 210 70" stroke="#5b8cff" stroke-width="2.5" fill="none"/>
+      <text x="120" y="47" fill="#5b8cff" font-size="9" font-family="Syne">Corpo caloso</text>
+      <!-- Tálamo -->
+      <ellipse cx="140" cy="100" rx="28" ry="20" fill="rgba(247,200,74,0.3)" stroke="rgba(247,200,74,0.7)" stroke-width="1.5"/>
+      <text x="122" y="104" fill="#f7c84a" font-size="9" font-family="Syne" font-weight="700">Tálamo</text>
+      <!-- Hipotálamo -->
+      <ellipse cx="140" cy="128" rx="18" ry="12" fill="rgba(255,107,107,0.3)" stroke="rgba(255,107,107,0.7)" stroke-width="1.5"/>
+      <text x="118" y="132" fill="#ff6b6b" font-size="8" font-family="Syne" font-weight="700">Hipotálamo</text>
+      <!-- Amígdala -->
+      <ellipse cx="85" cy="120" rx="16" ry="12" fill="rgba(255,107,107,0.4)" stroke="rgba(255,107,107,0.9)" stroke-width="2"/>
+      <text x="65" y="137" fill="#ff6b6b" font-size="9" font-family="Syne" font-weight="700">Amígdala</text>
+      <!-- Hipocampo -->
+      <path d="M 100 145 Q 130 160 170 155 Q 190 150 185 135" stroke="rgba(67,233,123,0.8)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <text x="105" y="175" fill="#43e97b" font-size="9" font-family="Syne" font-weight="700">Hipocampo</text>
+      <!-- Núcleo accumbens -->
+      <circle cx="100" cy="95" r="10" fill="rgba(199,125,255,0.3)" stroke="rgba(199,125,255,0.7)" stroke-width="1.5"/>
+      <text x="60" y="85" fill="#c77dff" font-size="8" font-family="Syne">N. Accumbens</text>
+      <!-- Linha cortex pré-frontal -->
+      <path d="M 40 70 Q 50 55 70 50 Q 60 70 55 90" fill="rgba(91,140,255,0.2)" stroke="rgba(91,140,255,0.6)" stroke-width="1.5"/>
+      <text x="20" y="60" fill="#5b8cff" font-size="8" font-family="Syne">CPF</text>
+    </svg>
+
+    <div class="diagram-legend">
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent2)"></div>
+        <div>
+          <strong>Amígdala</strong>
+          <p>Centro do medo e alerta. Dispara resposta emocional rápida — antes de você pensar.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent3)"></div>
+        <div>
+          <strong>Hipocampo</strong>
+          <p>Contextualiza a emoção com memória. "Onde e quando isso aconteceu?"</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent4)"></div>
+        <div>
+          <strong>Tálamo</strong>
+          <p>Central de triagem: todo sinal sensorial passa por aqui antes do córtex (exceto olfato).</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent2)"></div>
+        <div>
+          <strong>Hipotálamo</strong>
+          <p>Regula fome, sede, temperatura, sono e hormônios. Controla a hipófise.</p>
+        </div>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background:var(--accent5)"></div>
+        <div>
+          <strong>Núcleo Accumbens</strong>
+          <p>Centro da recompensa. Libera dopamina na antecipação do prazer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card red">
+      <span class="card-icon">😱</span>
+      <h3>6.1 · Bases Biológicas das Emoções</h3>
+      <p>Emoções têm base no <strong>sistema límbico</strong>. As 6 emoções básicas (medo, raiva, alegria, nojo, surpresa, tristeza) são universais e têm correlatos neurais específicos.</p>
+      <br>
+      <p>A <strong>amígdala</strong> avalia ameaças em milissegundos — seu coração dispara antes de você "decidir" ter medo.</p>
+      <span class="highlight">Amígdala = alarme emocional do cérebro</span>
+    </div>
+
+    <div class="card purple">
+      <span class="card-icon">🎮</span>
+      <h3>6.2 · Motivação e Recompensa</h3>
+      <ul>
+        <li><strong>Intrínseca</strong> — faz porque quer/gosta (dopamina interna)</li>
+        <li><strong>Extrínseca</strong> — faz por recompensa externa (nota, dinheiro)</li>
+      </ul>
+      <br>
+      <p>O <strong>sistema de recompensa</strong> usa <strong>dopamina</strong> e passa pelo núcleo accumbens + córtex pré-frontal.</p>
+      <span class="highlight">Antecipação da recompensa já libera dopamina</span>
+    </div>
+
+    <div class="card green">
+      <span class="card-icon">🔄</span>
+      <h3>6.3 · Hábitos</h3>
+      <p>Hábitos são comportamentos automatizados armazenados nos <strong>gânglios da base</strong> — consomem pouca energia cerebral (piloto automático).</p>
+      <br>
+      <div class="flow" style="margin-top:12px">
+        <div class="flow-step">Gatilho</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Rotina</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">Recompensa</div>
+      </div>
+      <span class="highlight">Mude o gatilho, não só a rotina</span>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     BLOCO 7 — CONTROLE AUTONÔMICO
+════════════════════════════════════════════ -->
+
+<div class="section-block">
+  <div class="section-title">
+    <span class="section-num">7.1 · 7.2</span>
+    <div class="dot" style="background:var(--accent5)"></div>
+    <h2>Controle Autonômico</h2>
+  </div>
+
+  <div class="cards" style="margin-bottom:24px">
+    <div class="card blue">
+      <span class="card-icon">🧩</span>
+      <h3>7.1 · Diencéfalo</h3>
+      <ul>
+        <li><strong>Tálamo</strong> — central de triagem sensorial. Todo sinal passa por ele (exceto olfato) antes de chegar ao córtex.</li>
+        <li><strong>Hipotálamo</strong> — regula fome, sede, temperatura, sono, ritmo circadiano e hormônios (comanda a hipófise).</li>
+      </ul>
+      <span class="highlight">Tálamo = porteiro do córtex</span>
+    </div>
+
+    <div class="card red">
+      <span class="card-icon">⚠️</span>
+      <h3>7.1 · Tronco Encefálico</h3>
+      <p>Composto por <strong>mesencéfalo, ponte e bulbo</strong>. Controla funções vitais automáticas:</p>
+      <ul style="margin-top:10px">
+        <li>Respiração</li>
+        <li>Frequência cardíaca</li>
+        <li>Pressão arterial</li>
+        <li>Ciclo sono/vigília</li>
+      </ul>
+      <span class="highlight">Lesão grave aqui = risco de morte</span>
+    </div>
+  </div>
+
+  <!-- SNA TABELA -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Sistema</th>
+          <th>Apelido</th>
+          <th>O que faz</th>
+          <th>Quando ativa</th>
+          <th>Mediador</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--accent2)">Simpático</strong></td>
+          <td>Luta ou fuga</td>
+          <td>Acelera coração, dilata pupilas, inibe digestão, libera adrenalina</td>
+          <td>Estresse, medo, perigo, exercício intenso</td>
+          <td>Noradrenalina / Adrenalina</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--accent3)">Parassimpático</strong></td>
+          <td>Descanso e digestão</td>
+          <td>Desacelera coração, contrai pupilas, estimula digestão</td>
+          <td>Relaxamento, sono, repouso</td>
+          <td>Acetilcolina</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout purple">
+    <strong>7.2 · A conexão emoção ↔️ SNA:</strong> A <strong>amígdala</strong> detecta ameaças e ativa o simpático imediatamente — antes da análise consciente do córtex pré-frontal. É por isso que você treme ou seu coração acelera antes de ter tempo de "decidir" ter medo. O pré-frontal pode inibir a amígdala, mas leva mais tempo.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- LINHA DE RACIOCÍNIO FINAL -->
+<div style="background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:40px; text-align:center;">
+  <div style="font-family:'Syne',sans-serif; font-size:11px; font-weight:700; letter-spacing:3px; color:var(--muted); text-transform:uppercase; margin-bottom:20px;">Linha de Raciocínio — Para não esquecer</div>
+  <div class="flow" style="justify-content:center; flex-wrap:wrap">
+    <div class="flow-step">🦴 Estrutura<br><small style="color:var(--muted);font-size:10px">Ossos / Áreas / Vasos</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">🎯 Processamento<br><small style="color:var(--muted);font-size:10px">Atenção / Memória</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">❤️ Comportamento<br><small style="color:var(--muted);font-size:10px">Emoção / Motivação / Hábito</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">⚡ Regulação<br><small style="color:var(--muted);font-size:10px">Diencéfalo / Tronco / SNA</small></div>
+  </div>
+  <p style="margin-top:24px; color:var(--muted); font-size:13px; max-width:600px; margin-left:auto; margin-right:auto;">
+    Primeiro o cérebro é construído e irrigado → depois ele filtra (atenção) e armazena (memória) → depois ele sente e se motiva (emoções) → por baixo de tudo, o tronco e o SNA mantêm você vivo e regulado.
+  </p>
+</div>
+
+</main>
+</body>
+</html>
